@@ -3,36 +3,33 @@ using namespace std;
 using ll = long long;
 
 const int N = 510;
-double R[N][N], dis[N];
-vector<pair<int,double>> vec[N];
+double R[N][N], dis[N][N];
 
 bool sol(){
     int n; cin>>n;
     for(int i=1;i<=n;i++){
         for(int j=1;j<=n;j++){
-            cin>>R[i][j];
-            vec[i].push_back({j,R[i][j]});
+            cin>>dis[i][j];
         }
     }
-    queue<pair<int,int>> qu;
-    for(int i=1;i<=n;i++){
-        memset(dis,0x3f,sizeof(dis));
-        dis[i] = 1;
-        for(auto x:vec[i]) qu.push(x);
-        while(!qu.empty()){
-            auto u = qu.front();
-            qu.pop();
+    for(int k=1;k<=n;k++){
+        for(int i=1;i<=n;i++){
+            for(int j=1;j<=n;j++){
+                dis[i][j] = max(dis[i][j], dis[i][k] * dis[k][j]);
+            }
         }
     }
+    for(int i=1;i<=n;i++) if(dis[i][i] > 1) return true;
+    
     return false;
 }
 
 int main(){
     cin.tie(nullptr)->sync_with_stdio(0);
     int q; cin>>q;
-    while(q--)[
+    while(q--){
         if(sol()) cout<<"YES\n";
         else cout<<"NO\n";
-    ]
+    }
     return 0;
 }
