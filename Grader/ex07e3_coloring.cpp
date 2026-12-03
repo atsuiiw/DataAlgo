@@ -3,25 +3,42 @@ using namespace std;
 using ll = long long;
 
 const int N = 53;
-vector<int> vec[N];
 int color[N];
+int n,m;
+vector<int> vec[N];
 
-void coloring(int u,int l){
-    if(color[u]) return ;
-    color[u] = l;
+bool canUse(int u,int c){
+    for(auto x:vec[u]) if(c==color[x]) return false;
+    return true;
+}
+
+bool run(int u,int k){
+    if(u==n) return true;
+    for(int i=1;i<=k;i++){
+        if(canUse(u,i)){
+            color[u] = i;
+            if(run(u+1,k)) return true;
+        }
+        color[u] = 0;
+    }
+    return false;
 }
 
 int main(){
     cin.tie(nullptr)->sync_with_stdio(0);
-    int n,m; cin>>n>>m;
+    cin>>n>>m;
     while(m--){
         int u,v; cin>>u>>v;
         vec[u].push_back(v);
         vec[v].push_back(u);
     }
-    for(int i=0;i<n;i++){
-        if(!color[i]) continue;
-        coloring(i,1);
+    for(int i=1;i<=n;i++){
+        if(run(0,i)){
+            cout<<i;
+            return 0;
+            for(int i=0;i<n;i++) cout<<color[i]<<' ';
+            cout<<'\n';
+        }
     }
     return 0;
 }
